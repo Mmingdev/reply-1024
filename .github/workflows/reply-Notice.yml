@@ -11,8 +11,8 @@ on:
  #   branches: [ "main" ]
   schedule:
     # 分(0-59) 时(0-23) 日(1-31) 月(1-12) 星期(0-6) UTC时间 +8小时为北京时间
-    - cron: "0 9 * 12 *"
-    - cron: "15 4 1 * *"
+    - cron: "23 8 * 12 *"
+    - cron: "16 4 1 * *"
 
 
   # Allows you to run this workflow manually from the Actions tab
@@ -41,7 +41,7 @@ jobs:
           pip3 install -r requirements.txt
 
       - name: SendNotice
-        if: github.event.schedule == '0 9 * 12 *' || github.event.schedule == '15 4 1 * *'
+        if: github.event.schedule == '23 8 * 12 *' || github.event.schedule == '16 4 1 * *'
         run: |
           python3 SendNotice.py
         env:
